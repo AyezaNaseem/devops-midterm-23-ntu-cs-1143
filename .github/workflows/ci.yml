@@ -2,8 +2,7 @@ name: CI
 
 on:
 push:
-branches:
-  - main
+branches: [ main ]
 pull_request:
 
 jobs:
@@ -14,7 +13,7 @@ steps:
   - uses: actions/setup-node@v4
     with:
       node-version: 22
-      cache: npm
+      cache: 'npm'
   - run: npm ci
   - run: make lint
 
@@ -26,7 +25,7 @@ steps:
   - uses: actions/setup-node@v4
     with:
       node-version: 22
-      cache: npm
+      cache: 'npm'
   - run: npm ci
   - run: make test
 
@@ -38,7 +37,7 @@ steps:
   - uses: actions/setup-node@v4
     with:
       node-version: 22
-      cache: npm
+      cache: 'npm'
   - run: npm ci
   - run: make package
   - uses: actions/upload-artifact@v4
